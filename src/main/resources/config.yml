@@ -1,0 +1,28 @@
+storage:
+  # storage backend for per-player settings: yaml (data.yml) or sqlite (data.db).
+  type: yaml
+  sqlite:
+    file: data.db
+
+death-messages:
+  # custom death messages broadcast when a player dies.
+  #   {victim} = the dead player, {killer} = the player who killed them (PvP only).
+  #   Color codes use & (e.g. &c red, &9 blue). Missing/empty causes fall back
+  #   to the vanilla message (name red, rest blue).
+  custom:
+    pvp: "&c{victim}&9 was destroyed by {killer}"
+    fall: "&c{victim}&9 tested gravity. Gravity won."
+    lava: "&c{victim}&9 took a lava bath"
+    void: "&c{victim}&9 discovered the bottom of the world"
+    drowning: "&c{victim}&9 forgot how to breathe"
+    fire: "&c{victim}&9 went up in flames"
+    fire_tick: "&c{victim}&9 went up in flames"
+    explosion: "&c{victim}&9 went out with a bang"
+    entity_attack: "&c{victim}&9 got absolutely clapped"
+    projectile: "&c{victim}&9 was shot down"
+    contact: "&c{victim}&9 hugged a cactus"
+    suffocation: "&c{victim}&9 suffocated in a wall"
+    starvation: "&c{victim}&9 forgot to eat"
+    magic: "&c{victim}&9 was slain by dark magic"
+    wither: "&c{victim}&9 withered away"
+    suicide: "&c{victim}&9 didn't want to live anymore"

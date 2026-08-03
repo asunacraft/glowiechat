@@ -1,0 +1,57 @@
+# yaml-language-server: \$schema=https://json.schemastore.org/bukkit-plugin.json
+name: glowiechat
+version: ${version}
+main: net.asunacraft.glowiechat.GlowieChatPlugin
+author: asunacraft incorporated
+description: chat system improvements
+api-version: 1.12
+
+commands:
+  togglechat:
+    description: Toggles the chat system on or off.
+    usage: /togglechat
+  
+  msg:
+    description: Sends a private message to another player.
+    usage: /msg <player> <message>
+    aliases: [tell, w, whisper]
+
+  reply:
+    description: Replies to the last private message received.
+    usage: /reply <message>
+    aliases: [r]
+
+  toggledeathmessages:
+    description: Toggles the display of death messages on or off.
+    usage: /toggledeathmessages
+
+  reloadgc:
+    description: Reloads the GlowieChat plugin configuration.
+    usage: /reloadgc
+
+  announce:
+    description: Broadcasts a server-wide announcement in yellow.
+    usage: /announce <message>
+    aliases: [bc, broadcast]
+    permission: glowie-chat.announce
+    permission-message: You do not have permission to use this command.
+
+permissions:
+  glowie-chat.togglechat:
+    description: Allows toggling the chat system.
+    default: true
+  glowie-chat.msg:
+    description: Allows sending private messages.
+    default: true
+  glowie-chat.reply:
+    description: Allows replying to private messages.
+    default: true
+  glowie-chat.toggledeathmessages:
+    description: Allows toggling death messages.
+    default: true
+  glowie-chat.announce:
+    description: Allows broadcasting server announcements.
+    default: op
+  glowie-chat.reloadgc:
+    description: Allows reloading the plugin configuration.
+    default: op
