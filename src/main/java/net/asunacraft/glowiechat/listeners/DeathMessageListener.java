@@ -50,22 +50,17 @@ public class DeathMessageListener implements Listener {
             key = cause.name().toLowerCase();
         }
     
-        plugin.getLogger().info("[DEBUG] key=" + key + " cause=" + cause + " killer=" + killer);
-    
         if (key != null) {
             String custom = config.getString("death-messages.custom." + key);
-            plugin.getLogger().info("[DEBUG] raw custom string=" + custom);
             if (custom != null && !custom.isEmpty()) {
                 String killerName = killer != null ? killer.getName() : "";
                 String result = ChatColor.translateAlternateColorCodes('&', custom)
                         .replace("{victim}", victim.getName())
                         .replace("{killer}", killerName);
-                plugin.getLogger().info("[DEBUG] final formatted=" + result);
                 return result;
             }
         }
     
-        plugin.getLogger().info("[DEBUG] falling back to vanilla message logic");
         int index = message.indexOf(victim.getName());
         String name = victim.getName();
         if (index < 0) {
